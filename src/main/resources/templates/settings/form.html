@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head}"></head>
+<body>
+    <div th:replace="~{fragments/header :: header-content}"></div>
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+    
+    <div class="container">
+        <h2 class="mb-4">Application Settings</h2>
+        
+        <div th:if="${message}" class="alert alert-success" th:text="${message}"></div>
+        
+        <form th:action="@{/settings}" th:object="${settings}" method="post">
+            <h4 class="mt-4">Loan Limits</h4>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="maxLoansStudent" class="form-label">Max Loans - Student</label>
+                    <input type="number" class="form-control" id="maxLoansStudent" th:field="*{maxLoansStudent}" required min="1">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="maxLoansStaff" class="form-label">Max Loans - Staff</label>
+                    <input type="number" class="form-control" id="maxLoansStaff" th:field="*{maxLoansStaff}" required min="1">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="maxLoansExternal" class="form-label">Max Loans - External</label>
+                    <input type="number" class="form-control" id="maxLoansExternal" th:field="*{maxLoansExternal}" required min="1">
+                </div>
+            </div>
+            
+            <h4 class="mt-4">Loan Duration (Days)</h4>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="loanDaysStudent" class="form-label">Loan Days - Student</label>
+                    <input type="number" class="form-control" id="loanDaysStudent" th:field="*{loanDaysStudent}" required min="1">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="loanDaysStaff" class="form-label">Loan Days - Staff</label>
+                    <input type="number" class="form-control" id="loanDaysStaff" th:field="*{loanDaysStaff}" required min="1">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="loanDaysExternal" class="form-label">Loan Days - External</label>
+                    <input type="number" class="form-control" id="loanDaysExternal" th:field="*{loanDaysExternal}" required min="1">
+                </div>
+            </div>
+            
+            <h4 class="mt-4">Late Fees (Per Day)</h4>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="lateFeeStudentPerDay" class="form-label">Late Fee - Student</label>
+                    <input type="number" step="0.01" class="form-control" id="lateFeeStudentPerDay" th:field="*{lateFeeStudentPerDay}" required min="0">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="lateFeeStaffPerDay" class="form-label">Late Fee - Staff</label>
+                    <input type="number" step="0.01" class="form-control" id="lateFeeStaffPerDay" th:field="*{lateFeeStaffPerDay}" required min="0">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="lateFeeExternalPerDay" class="form-label">Late Fee - External</label>
+                    <input type="number" step="0.01" class="form-control" id="lateFeeExternalPerDay" th:field="*{lateFeeExternalPerDay}" required min="0">
+                </div>
+            </div>
+            
+            <h4 class="mt-4">Other Settings</h4>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="roomBookingDailyLimitHours" class="form-label">Room Booking Daily Limit (Hours)</label>
+                    <input type="number" class="form-control" id="roomBookingDailyLimitHours" th:field="*{roomBookingDailyLimitHours}" required min="1">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="fineThresholdForBlocking" class="form-label">Fine Threshold for Blocking</label>
+                    <input type="number" step="0.01" class="form-control" id="fineThresholdForBlocking" th:field="*{fineThresholdForBlocking}" required min="0">
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Save Settings</button>
+        </form>
+    </div>
+    
+    <div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>
+

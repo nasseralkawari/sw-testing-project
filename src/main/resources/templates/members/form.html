@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head}"></head>
+<body>
+    <div th:replace="~{fragments/header :: header-content}"></div>
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+    
+    <div class="container">
+        <h2 th:text="${member.id != null ? 'Edit Member' : 'New Member'}" class="mb-4"></h2>
+        
+        <form th:action="@{/members}" th:object="${member}" method="post">
+            <input type="hidden" th:field="*{id}"/>
+            
+            <div class="mb-3">
+                <label for="name" class="form-label">Name</label>
+                <input type="text" class="form-control" id="name" th:field="*{name}" required>
+            </div>
+            
+            <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" th:field="*{email}" required>
+            </div>
+            
+            <div class="mb-3">
+                <label for="membershipType" class="form-label">Membership Type</label>
+                <select class="form-control" id="membershipType" th:field="*{membershipType}" required>
+                    <option value="STUDENT">Student</option>
+                    <option value="STAFF">Staff</option>
+                    <option value="EXTERNAL">External</option>
+                </select>
+            </div>
+            
+            <div class="mb-3">
+                <label for="totalOutstandingFines" class="form-label">Outstanding Fines</label>
+                <input type="number" step="0.01" class="form-control" id="totalOutstandingFines" th:field="*{totalOutstandingFines}" min="0">
+            </div>
+            
+            <div class="mb-3">
+                <label for="accountStatus" class="form-label">Account Status</label>
+                <select class="form-control" id="accountStatus" th:field="*{accountStatus}" required>
+                    <option value="ACTIVE">Active</option>
+                    <option value="BLOCKED">Blocked</option>
+                </select>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a href="/members" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+    
+    <div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>
+

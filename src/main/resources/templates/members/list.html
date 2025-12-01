@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head}"></head>
+<body>
+    <div th:replace="~{fragments/header :: header-content}"></div>
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+    
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Members</h2>
+            <a href="/members/new" class="btn btn-primary">Add New Member</a>
+        </div>
+        
+        <div th:if="${message}" class="alert alert-success" th:text="${message}"></div>
+        <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+        
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Membership Type</th>
+                    <th>Outstanding Fines</th>
+                    <th>Account Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="member : ${members}">
+                    <td th:text="${member.id}"></td>
+                    <td th:text="${member.name}"></td>
+                    <td th:text="${member.email}"></td>
+                    <td th:text="${member.membershipType}"></td>
+                    <td th:text="${#numbers.formatDecimal(member.totalOutstandingFines, 0, 2)}">0.00</td>
+                    <td>
+                        <span th:if="${member.accountStatus == T(com.example.campus.domain.AccountStatus).BLOCKED}" 
+                              class="badge bg-danger" th:text="${member.accountStatus}"></span>
+                        <span th:unless="${member.accountStatus == T(com.example.campus.domain.AccountStatus).BLOCKED}" 
+                              class="badge bg-success" th:text="${member.accountStatus}"></span>
+                    </td>
+                    <td>
+                        <a th:href="@{/members/{id}/edit(id=${member.id})}" class="btn btn-sm btn-secondary">Edit</a>
+                        <form th:action="@{/members/{id}/delete(id=${member.id})}" method="post" style="display:inline;">
+                            <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>
+

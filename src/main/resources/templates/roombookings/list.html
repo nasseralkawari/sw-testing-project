@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head}"></head>
+<body>
+    <div th:replace="~{fragments/header :: header-content}"></div>
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+    
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Room Bookings</h2>
+            <a href="/roombookings/new" class="btn btn-primary">New Booking</a>
+        </div>
+        
+        <div th:if="${message}" class="alert alert-success" th:text="${message}"></div>
+        <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+        
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Room</th>
+                    <th>Member</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="booking : ${bookings}">
+                    <td th:text="${booking.id}"></td>
+                    <td th:text="${booking.room.name}"></td>
+                    <td th:text="${booking.member.name}"></td>
+                    <td th:text="${#temporals.format(booking.date, 'yyyy-MM-dd')}"></td>
+                    <td th:text="${#temporals.format(booking.startTime, 'HH:mm') + ' - ' + #temporals.format(booking.endTime, 'HH:mm')}"></td>
+                    <td>
+                        <span th:if="${booking.status == T(com.example.campus.domain.RoomBookingStatus).CONFIRMED}" 
+                              class="badge bg-success" th:text="${booking.status}"></span>
+                        <span th:if="${booking.status == T(com.example.campus.domain.RoomBookingStatus).CANCELLED}" 
+                              class="badge bg-secondary" th:text="${booking.status}"></span>
+                        <span th:if="${booking.status == T(com.example.campus.domain.RoomBookingStatus).NO_SHOW}" 
+                              class="badge bg-danger" th:text="${booking.status}"></span>
+                    </td>
+                    <td>
+                        <form th:if="${booking.status == T(com.example.campus.domain.RoomBookingStatus).CONFIRMED}" 
+                              th:action="@{/roombookings/{id}/cancel(id=${booking.id})}" method="post" style="display:inline;">
+                            <button type="submit" class="btn btn-sm btn-warning">Cancel</button>
+                        </form>
+                        <form th:if="${booking.status == T(com.example.campus.domain.RoomBookingStatus).CONFIRMED}" 
+                              th:action="@{/roombookings/{id}/noshow(id=${booking.id})}" method="post" style="display:inline;">
+                            <button type="submit" class="btn btn-sm btn-danger">Mark No-Show</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>
+
